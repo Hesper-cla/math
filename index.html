@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Fitness Journey</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(180deg, #1a1a2e 0%, #0f0f0f 100%);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: #4ade80;
+      color: #0f0f0f;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    header h1 span {
+      color: #4ade80;
+    }
+
+    header p {
+      color: #9ca3af;
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 28px 20px;
+      background: #1a1a1a;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #4ade80;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      max-width: 1200px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #1a1a1a;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(74, 222, 128, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.03);
+    }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 20px 20px;
+      background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, transparent 100%);
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #4ade80;
+      color: #0f0f0f;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: #9ca3af;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #fff;
+      line-height: 1;
+      background: none;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      color: #4b5563;
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Fitness Journey</div>
+    <h1>Every Step <span>Counts</span></h1>
+    <p>Tracking treadmill workouts on the SLIMMATE — one session at a time, building strength and consistency.</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value">30 min</div>
+      <div class="stat-label">Session Time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">3.0</div>
+      <div class="stat-label">Speed (km/h)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">2.38 km</div>
+      <div class="stat-label">Distance</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">172 kcal</div>
+      <div class="stat-label">Calories Burned</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">5°</div>
+      <div class="stat-label">Incline</div>
+    </div>
+  </div>
+
+  <div class="gallery">
+
+    <div class="card" onclick="openLightbox('images/first-day.jpeg')">
+      <img src="images/first-day.jpeg" alt="First Day on the treadmill" loading="lazy" />
+      <div class="card-overlay">
+        <div class="card-tag">Day 1</div>
+        <div class="card-title">First Day</div>
+        <div class="card-meta">
+          <span>&#9201; 30:15</span>
+          <span>&#9889; Speed 3.0</span>
+          <span>&#128205; 2.38 km</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openLightbox('images/workout-1.jpeg')">
+      <img src="images/workout-1.jpeg" alt="Mid-session treadmill display" loading="lazy" />
+      <div class="card-overlay">
+        <div class="card-tag">In Progress</div>
+        <div class="card-title">Keeping the Pace</div>
+        <div class="card-meta">
+          <span>&#9201; 30:15</span>
+          <span>&#8599; Incline 5</span>
+          <span>&#9889; Speed 3.0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openLightbox('images/workout-end.jpeg')">
+      <img src="images/workout-end.jpeg" alt="End of workout summary" loading="lazy" />
+      <div class="card-overlay">
+        <div class="card-tag">Complete</div>
+        <div class="card-title">Mission Accomplished</div>
+        <div class="card-meta">
+          <span>&#9201; 30:48</span>
+          <span>&#128293; 172 kcal</span>
+          <span>&#9989; Done</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    SLIMMATE Treadmill &nbsp;&middot;&nbsp; <strong>Keep going. Every session matters.</strong>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>
